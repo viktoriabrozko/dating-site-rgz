@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Моя анкета{% endblock %}
+
+{% block main %}
+
+<div class="form-block">
+    <h2>Моя анкета</h2>
+
+    <form id="profile-form" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="name">Имя:</label>
+            <input type="text" id="name" name="name" maxlength="50" required>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Возраст:</label>
+            <input type="number" id="age" name="age" min="18" max="100" required>
+        </div>
+
+        <div class="form-group">
+            <label for="sex">Мой пол:</label>
+            <select id="sex" name="sex" required>
+                <option value="">Выберите пол</option>
+                <option value="Женский">Женский</option>
+                <option value="Мужской">Мужской</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="looking_for">Кого ищу:</label>
+            <select id="looking_for" name="looking_for" required>
+                <option value="">Выберите пол</option>
+                <option value="Женский">Женский</option>
+                <option value="Мужской">Мужской</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="about">О себе:</label>
+            <textarea id="about" name="about" maxlength="500"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="photo">Фотография:</label>
+            <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp">
+        </div>
+
+        <button type="submit">Сохранить анкету</button>
+    </form>
+
+    <p id="profile-message" class="message"></p>
+
+    <div class="profile-actions">
+        <button type="button" id="visibility-button">
+            Скрыть анкету
+        </button>
+
+        <button type="button" id="delete-account-button" class="delete-button">
+            Удалить аккаунт
+        </button>
+    </div>
+</div>
+
+{% endblock %}

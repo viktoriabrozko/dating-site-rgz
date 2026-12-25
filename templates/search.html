@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск анкет{% endblock %}
+
+{% block main %}
+
+<div class="search-block">
+    <h2>Поиск анкет</h2>
+
+    <form id="search-form">
+        <div class="form-group">
+            <label for="search-name">Имя:</label>
+            <input type="text" id="search-name">
+        </div>
+
+        <div class="form-group">
+            <label for="age-from">Возраст от:</label>
+            <input type="number" id="age-from" min="18" max="100">
+        </div>
+
+        <div class="form-group">
+            <label for="age-to">Возраст до:</label>
+            <input type="number" id="age-to" min="18" max="100">
+        </div>
+
+        <button type="submit">Найти</button>
+    </form>
+
+    <p id="search-message" class="message"></p>
+
+    <div id="profiles-list"></div>
+
+    <button type="button" id="next-button" class="next-button">
+        Следующие
+    </button>
+</div>
+
+{% endblock %}

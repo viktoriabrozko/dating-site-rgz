@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block main %}
+
+<div class="main-block">
+    <h2>Сайт знакомств «Рядом»</h2>
+
+    <p>
+        Найдите новых знакомых и людей с общими интересами.
+        Создайте свою анкету и познакомьтесь с другими пользователями.
+    </p>
+
+    {% if session.get('user_id') %}
+        <p>Вы вошли в систему.</p>
+
+        <div class="main-buttons">
+            <a class="button" href="/profile">Моя анкета</a>
+            <a class="button" href="/search">Перейти к поиску</a>
+        </div>
+    {% else %}
+        <p>Для использования сайта необходимо войти или зарегистрироваться.</p>
+
+        <div class="main-buttons">
+            <a class="button" href="/register">Регистрация</a>
+            <a class="button" href="/login">Войти</a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
